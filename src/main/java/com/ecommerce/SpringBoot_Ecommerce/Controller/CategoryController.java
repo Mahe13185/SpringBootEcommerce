@@ -4,6 +4,7 @@ import com.ecommerce.SpringBoot_Ecommerce.Model.Category;
 import com.ecommerce.SpringBoot_Ecommerce.Service.CategoryService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
@@ -16,21 +17,30 @@ public class CategoryController {
     private CategoryService categoryService;
 
     @GetMapping("/api/public/categories")
-    public List<Category> getAllCategories(){
-        return categoryService.getAllCategories();
+    public ResponseEntity<List<Category>> getAllCategories(){
+        List<Category> allCategories = categoryService.getAllCategories();
+//        return allCategories;
+//        return ResponseEntity.ok(allCategories);
+//        return new ResponseEntity<>(allCategories,HttpStatus.OK);
+        return ResponseEntity.status(HttpStatus.OK).body(allCategories);
     }
 
+
     @PostMapping("/api/public/categories")
-    public String createCategory(@RequestBody Category category){
+    public ResponseEntity<String> createCategory(@RequestBody Category category){
         categoryService.createCategory(category);
-        return "Category Created Successful";
+//        return new ResponseEntity<>("Category Created Successful",HttpStatus.CREATED);
+//        return ResponseEntity.ok("Category created Successfully");
+        return ResponseEntity.status(HttpStatus.OK).body("Category Created Successfully");
     }
 
     @DeleteMapping("/api/admin/categories/{categoryId}")
     public ResponseEntity<String> deleteCategory(@PathVariable Long categoryId){
         try {
             String status = categoryService.deleteCategory(categoryId);
-            return new ResponseEntity<>(status, HttpStatus.OK);
+//            return new ResponseEntity<>(status, HttpStatus.OK);
+//            return ResponseEntity.ok(status);
+            return ResponseEntity.status(HttpStatus.OK).body(status);
         }catch (ResponseStatusException e){
             return new ResponseEntity<>(e.getReason(),e.getStatusCode());
         }
