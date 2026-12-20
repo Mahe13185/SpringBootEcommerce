@@ -1,20 +1,20 @@
 package com.ecommerce.SpringBoot_Ecommerce.Model;
 
 public class Category {
-
-    private long categoryId;
+    private Long categoryId;
     private String categoryName;
 
+    public Category() {
+    }
 
-
-    public Category(String categoryName, long categoryId) {
+    public Category(String categoryName, Long categoryId) {
         this.categoryName = categoryName;
         this.categoryId = categoryId;
     }
     public Long getCategoryId() {
         return categoryId;
     }
-    public void setCategoryId(long categoryId) {
+    public void setCategoryId(Long categoryId) {
         this.categoryId = categoryId;
     }
     public String getCategoryName() {

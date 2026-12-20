@@ -31,7 +31,7 @@ public class CategoryController {
         categoryService.createCategory(category);
 //        return new ResponseEntity<>("Category Created Successful",HttpStatus.CREATED);
 //        return ResponseEntity.ok("Category created Successfully");
-        return ResponseEntity.status(HttpStatus.OK).body("Category Created Successfully");
+        return ResponseEntity.status(HttpStatus.OK).body("Category Created Successfully" + category.getCategoryId());
     }
 
     @DeleteMapping("/api/admin/categories/{categoryId}")
@@ -42,6 +42,18 @@ public class CategoryController {
 //            return ResponseEntity.ok(status);
             return ResponseEntity.status(HttpStatus.OK).body(status);
         }catch (ResponseStatusException e){
+            return new ResponseEntity<>(e.getReason(),e.getStatusCode());
+        }
+    }
+
+    @PutMapping("/api/public/categories/{categoryId}")
+    public ResponseEntity<String> updateCategory(@RequestBody Category category,
+                                                 @PathVariable Long categoryId){
+        try {
+            Category updateCategory = categoryService.updateCategory(category,categoryId);
+            return ResponseEntity.status(HttpStatus.OK).body("Category : " + categoryId + "Updated " + updateCategory.getCategoryName());
+        }
+        catch (ResponseStatusException e){
             return new ResponseEntity<>(e.getReason(),e.getStatusCode());
         }
     }
