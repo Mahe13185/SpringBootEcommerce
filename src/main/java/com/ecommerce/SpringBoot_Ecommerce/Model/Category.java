@@ -11,7 +11,7 @@ public class Category {
         this.categoryName = categoryName;
         this.categoryId = categoryId;
     }
-    public long getCategoryId() {
+    public Long getCategoryId() {
         return categoryId;
     }
     public void setCategoryId(long categoryId) {

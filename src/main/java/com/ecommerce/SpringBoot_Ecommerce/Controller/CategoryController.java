@@ -3,12 +3,8 @@ package com.ecommerce.SpringBoot_Ecommerce.Controller;
 import com.ecommerce.SpringBoot_Ecommerce.Model.Category;
 import com.ecommerce.SpringBoot_Ecommerce.Service.CategoryService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @RestController
@@ -25,6 +21,12 @@ public class CategoryController {
     public String createCategory(@RequestBody Category category){
         categoryService.createCategory(category);
         return "Category Created Successful";
+    }
+
+    @DeleteMapping("/api/admin/categories/{categoryId}")
+    public String deleteCategory(@PathVariable Long categoryId){
+        String status = categoryService.deleteCategory(categoryId);
+        return status;
     }
 
 }
