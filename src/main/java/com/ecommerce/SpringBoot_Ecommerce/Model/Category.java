@@ -1,6 +1,7 @@
 package com.ecommerce.SpringBoot_Ecommerce.Model;
 
 public class Category {
+
     private long categoryId;
     private String categoryName;
 
